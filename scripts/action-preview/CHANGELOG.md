@@ -12,4 +12,6 @@ First public release.
 - P pins a unit's range so it stays on the map, also over the next turns, numbered.
 - Read only: nothing is sent.
 
+The wound bonus is written in the freeware font "a dripping marker" by wickhop (2011), embedded as a small cut-down copy.
+
 Works on the classic and the beta frontend.
