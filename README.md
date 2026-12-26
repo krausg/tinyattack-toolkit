@@ -42,6 +42,11 @@ scripts/<name>/CHANGELOG.md     what changed in each released version, newest fi
 
 Only released versions are here. Each release is one pull request with its changelog entry.
 
+## Credits
+
+- Action Preview writes the wound bonus in **a dripping marker** by wickhop (Wick van den Belt, 2011), a freeware font,
+  cut down to "+" and the digits 0–9 and embedded in the script.
+
 ## Licence
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The font named under Credits is its designer's, under its own freeware terms, not MIT.
