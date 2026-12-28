@@ -9,7 +9,7 @@ They run in a userscript manager: Tampermonkey, Violentmonkey or Greasemonkey.
 2. Open a script's `.user.js` file below and click **Raw**. Your userscript manager offers to install it.
 3. It updates by itself from here.
 
-**All at once:** download [tinyattack-toolkit-all.zip](https://github.com/krausg/tinyattack-toolkit/releases/download/all-scripts/tinyattack-toolkit-all.zip)
+**All at once:** download [tinyattack-toolkit-all.zip](https://github.com/krausg/tinyattack-toolkit/raw/main/tinyattack-toolkit-all.zip)
 (always the newest released versions). In Tampermonkey: Dashboard → *Utilities* → *Import from file* → the zip, then
 install all. Each script updates by itself from here afterwards; turn off the ones you don't want.
 
