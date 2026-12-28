@@ -1,0 +1,39 @@
+# All released scripts in one zip, for Tampermonkey's Utilities > "Import from file".
+# Runs by itself after every merge to main that changes a script (and by hand: Actions > this workflow > Run).
+# The zip is the file of the release "all-scripts", always at the same address:
+# https://github.com/krausg/tinyattack-toolkit/releases/download/all-scripts/tinyattack-toolkit-all.zip
+name: All scripts as one zip
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/**/*.user.js']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: all-scripts-zip
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the zip (Library first, Tile Animation after Tile Manager: the import keeps this order)
+        run: |
+          mkdir -p out/all
+          i=0
+          for f in scripts/library/library.user.js $(ls scripts/*/*.user.js | grep -v -e '^scripts/library/' -e '^scripts/tile-animation/') scripts/tile-animation/tile-animation.user.js; do
+            [ -f "$f" ] || continue
+            i=$((i + 1))
+            cp "$f" "out/all/$(printf '%02d' "$i")-$(basename "$f")"
+          done
+          (cd out/all && zip -q -X ../tinyattack-toolkit-all.zip ./*.user.js)
+          echo "$i scripts in the zip"
+          unzip -l out/tinyattack-toolkit-all.zip
+      - name: Put it on the release "all-scripts"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view all-scripts > /dev/null 2>&1; then
+            gh release create all-scripts --title "All scripts in one zip" --latest=false \
+              --notes "Every released script in one file, always the newest versions. Tampermonkey: Utilities > Import from file > this zip. Each script then updates by itself from this repo."
+          fi
+          gh release upload all-scripts out/tinyattack-toolkit-all.zip --clobber
